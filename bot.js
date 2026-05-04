@@ -1,24 +1,12 @@
-const { Client } = require('whatsapp-web.js');
-const qrcode = require('qrcode-terminal');
+const express = require("express");
+const app = express();
 
-const client = new Client();
+const PORT = process.env.PORT || 3000;
 
-client.on('qr', qr => {
-    qrcode.generate(qr, {small: true});
+app.get("/", (req, res) => {
+  res.send("Server is working ✅");
 });
 
-client.on('ready', () => {
-    console.log('Bot is ready!');
+app.listen(PORT, () => {
+  console.log("Running on port " + PORT);
 });
-
-client.on('message', message => {
-    if (message.body.toLowerCase() === 'hi') {
-        message.reply('🔥 Welcome to VIP Tips\nType JOIN to start.');
-    }
-
-    if (message.body.toLowerCase() === 'join') {
-        message.reply('Send payment proof to admin.');
-    }
-});
-
-client.initialize();
